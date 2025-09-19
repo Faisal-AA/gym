@@ -1,0 +1,64 @@
+﻿@model gym.Models.ViewModels.GymFilterVM
+@{
+    ViewData["Title"] = "Gyms";
+}
+
+<h2>Gyms</h2>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <label class="form-label">City</label>
+        <select name="city" class="form-select" asp-items="Model.CityOptions">
+            <option value="">-- All --</option>
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <label class="form-label">Manager</label>
+        <input name="managerName" class="form-control" value="@Model.ManagerName" />
+    </div>
+
+    <div class="col-md-4">
+        <label class="form-label">Keyword</label>
+        <input name="q" class="form-control" value="@Model.Keyword"
+               placeholder="Search in city, location, contact, email, manager" />
+    </div>
+
+    <div class="col-md-2 d-flex align-items-end gap-2">
+        <button type="submit" class="btn btn-primary w-100">Filter</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Create New</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>City</th>
+            <th>Location</th>
+            <th>Contact</th>
+            <th>Email</th>
+            <th>Manager</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Results)
+        {
+            <tr>
+                <td>@item.City</td>
+                <td>@item.LocationInfo</td>
+                <td>@item.Contact</td>
+                <td>@item.Email</td>
+                <td>@item.ManagerName</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
